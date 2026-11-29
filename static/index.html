@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Français (QC)</title>
+  <meta name="theme-color" content="#0c0d11" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Français" />
+  <meta name="app-base-path" content="__BASE_PATH__" />
+  <link rel="manifest" href="__BASE_PATH__/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="__BASE_PATH__/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="__BASE_PATH__/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="__BASE_PATH__/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <div class="workbench">
+      <!-- Input Pane -->
+      <section class="pane pane--input" aria-label="Source text">
+        <div class="pane-header">
+          <span class="pane-label">Input</span>
+          <button type="button" class="clear-link" id="clearBtn" hidden>Clear</button>
+        </div>
+
+        <textarea
+          id="sourceInput"
+          class="input-area"
+          placeholder="Type or paste anything…"
+          spellcheck="true"
+          autofocus
+        ></textarea>
+
+        <div class="pane-footer">
+          <span class="meta-info" id="charCount">0 chars</span>
+
+          <div class="split-wrap" id="splitWrap">
+            <div class="split-btn" id="splitBtn">
+              <button type="button" class="split-main" id="translateBtn">
+                <span id="translateLabel">Translate</span>
+                <span class="kbd" id="kbdDefault">⌘↵</span>
+              </button>
+              <button
+                type="button"
+                class="split-toggle"
+                id="menuToggle"
+                aria-label="More translation modes"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="modeMenu"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="split-menu" id="modeMenu" role="menu" aria-label="Translation modes">
+              <button type="button" class="menu-item" role="menuitem" data-mode="formal">
+                <span class="menu-item-left">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                  <span class="menu-item-text">
+                    <span class="menu-item-title">Formal</span>
+                    <span class="menu-item-desc">Emails &amp; strangers</span>
+                  </span>
+                </span>
+                <span class="kbd" id="kbdFormal">⇧⌘↵</span>
+              </button>
+
+              <button type="button" class="menu-item" role="menuitem" data-mode="meta">
+                <span class="menu-item-left">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  </svg>
+                  <span class="menu-item-text">
+                    <span class="menu-item-title">Meta</span>
+                    <span class="menu-item-desc">Ask or clarify</span>
+                  </span>
+                </span>
+                <span class="kbd" id="kbdMeta">⌥⌘↵</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Output Pane -->
+      <section class="pane pane--output" aria-label="French output">
+        <div class="pane-header">
+          <span class="mode-pill" id="modePill" data-mode="default">
+            <span class="mode-dot" aria-hidden="true"></span>
+            <span id="modePillLabel">Québécois</span>
+          </span>
+
+          <div class="output-actions">
+            <button type="button" class="icon-btn" id="retryBtn" title="Re-run last mode" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+            </button>
+            <button type="button" class="copy-btn" id="copyBtn" disabled>
+              <svg id="copyIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <svg id="checkIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              <span id="copyLabel">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="output-body is-empty" id="outputBody" role="status" aria-live="polite" tabindex="0">Translation will appear here…</div>
+
+        <div class="pane-footer">
+          <span class="meta-info" id="statusText"></span>
+          <span class="meta-info shortcut-hint">
+            <span class="kbd" id="kbdCopy">⌘⇧C</span> copy
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Local recent translations (hidden until there is at least one) -->
+    <section class="recent" id="recentSection" aria-label="Recent translations" hidden>
+      <div class="recent-header">
+        <span>Recent</span>
+        <button type="button" class="clear-link" id="clearHistoryBtn">Clear</button>
+      </div>
+      <div class="recent-list" id="recentList"></div>
+    </section>
+  </main>
+
+  <script src="__BASE_PATH__/app.js" defer></script>
+</body>
+</html>
