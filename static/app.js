@@ -490,9 +490,32 @@
     }
   });
 
+  function parseHashParams(rawHash) {
+    const trimmed = rawHash.startsWith("#") ? rawHash.slice(1) : rawHash;
+    if (!trimmed) return null;
+    const params = new URLSearchParams(trimmed);
+    const q = params.get("q");
+    if (!q || !q.trim()) return null;
+    const rawMode = (params.get("mode") || "").trim().toLowerCase();
+    const mode = Object.hasOwn(MODE_LABELS, rawMode) ? rawMode : "default";
+    return { text: q.trim(), mode };
+  }
+
+  function applyHashTranslation() {
+    const parsed = parseHashParams(window.location.hash);
+    if (!parsed) return;
+    history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    inputEl.value = parsed.text;
+    updateInputMeta();
+    runTranslate(parsed.mode);
+  }
+
+  window.addEventListener("hashchange", applyHashTranslation);
+
   // Initial paint
   updateInputMeta();
   renderRecent();
+  applyHashTranslation();
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker
